@@ -44,14 +44,19 @@ def find_lowest_score(grid, start, end):
     pq = []
     heapq.heappush(pq, (0, start_state))  # Priority queue: (cost, (x, y, direction))
     visited = set()
+    parent = {}
 
     while pq:
         cost, (x, y, facing) = heapq.heappop(pq)
 
         # Check if we've reached the end
         if (x, y) == end:
-            return cost
-
+            path = []
+            while (x, y, facing) in parent:
+                path.append((x, y, facing))
+                x, y, facing = parent[(x, y, facing)]
+            path.append(start_state)
+            return cost, path[::-1]  # Reverse path
         # Skip if already visited
         if (x, y, facing) in visited:
             continue
@@ -62,11 +67,13 @@ def find_lowest_score(grid, start, end):
         nx, ny = x + dx, y + dy
         if grid[nx][ny] != WALL:
             heapq.heappush(pq, (cost + 1, (nx, ny, facing)))
+            parent[(nx, ny, facing)] = (x, y, facing)
 
         # Rotate clockwise and counterclockwise
         for rotation in ["CW", "CCW"]:
             new_facing = rotate(facing, rotation)
             heapq.heappush(pq, (cost + 1000, (x, y, new_facing)))
+            parent[(nx, ny, facing)] = (x, y, facing)
 
     return float("inf")  # If no path is found
 
@@ -75,5 +82,5 @@ def run(data: str) -> Solution:
     grid = parse_data(data)
     start = find_char(grid, START)
     end = find_char(grid, END)
-    lowest_score = find_lowest_score(grid, start, end)
-    return (lowest_score, None)
+    lowest_score, path = find_lowest_score(grid, start, end)
+    return (lowest_score, len(path))
