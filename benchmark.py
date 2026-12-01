@@ -3,6 +3,7 @@ import importlib
 from adventofcode.util import get_day_id, get_input, highlight
 from adventofcode.constants import YEAR
 
+
 # Load input data dynamically for each day
 @pytest.mark.parametrize("day", range(1, 2))  # Parametrize for all days from 1 to 25
 def test_benchmark_solution(benchmark, day):
@@ -26,4 +27,3 @@ def test_benchmark_solution(benchmark, day):
     print(highlight("Solutions found.", color="g"))
     print(f"Answer to puzzle 1: {highlight(result[0], color='g')}")
     print(f"Answer to puzzle 2: {highlight(result[1], color='g')}")
-

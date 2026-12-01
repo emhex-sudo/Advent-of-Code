@@ -19,3 +19,6 @@ pygal = "*"
 
 [requires]
 python_version = "3.14"
+
+[scripts]
+benchmark = "pytest --benchmark-only --benchmark-min-rounds 5000 --benchmark-min-time=0.05 --benchmark-confidence 0.99 benchmark.py"
