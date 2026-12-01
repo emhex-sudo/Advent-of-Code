@@ -25,5 +25,6 @@
             "envManager": "ms-python.python:pipenv",
             "packageManager": "ms-python.python:pip"
         }
-    ]
+    ],
+    "python.terminal.useEnvFile": true
 }
