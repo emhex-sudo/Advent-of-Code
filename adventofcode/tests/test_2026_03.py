@@ -1,9 +1,9 @@
 """
-Test for year None, day 9 solution.
+Test for year 2026, day 3 solution.
 Run tests from project root with `PYTHONPATH=$(pwd) py.test`.
 """
 
-from adventofcode.src.d09 import run
+from adventofcode.src.d03 import run
 
 def test_run(benchmark) -> None:
   # not yet implemented!

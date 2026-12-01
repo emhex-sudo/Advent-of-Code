@@ -1,5 +1,5 @@
 """
-Test for year None, day 17 solution.
+Test for year 2026, day 17 solution.
 Run tests from project root with `PYTHONPATH=$(pwd) py.test`.
 """
 

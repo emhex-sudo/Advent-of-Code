@@ -1,5 +1,5 @@
 """
-Solution for day 16 of the None Advent of Code calendar.
+Solution for day 16 of the 2026 Advent of Code calendar.
 Run it with the command `python -m adventofcode run_solution 16` from the project root.
 """
 from adventofcode.types import Solution
