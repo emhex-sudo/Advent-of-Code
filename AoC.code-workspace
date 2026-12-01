@@ -10,6 +10,7 @@
         },
         "terminal.integrated.env.linux": {
             "GNUPGHOME": "/home/yuna/.gnupg-emily",
+            "PYTHONPATH": "/home/yuna/Projects/emily/AoC"
         }
     }
 }

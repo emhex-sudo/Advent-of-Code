@@ -4,20 +4,20 @@ from adventofcode.util import get_day_id, get_input, highlight
 from adventofcode.constants import YEAR
 
 # Load input data dynamically for each day
-@pytest.mark.parametrize("day", range(1, 11))  # Parametrize for all days from 1 to 25
+@pytest.mark.parametrize("day", range(1, 2))  # Parametrize for all days from 1 to 25
 def test_benchmark_solution(benchmark, day):
     # Get the actual input data for the given day
     data = get_input(YEAR, day)
-    
+
     solution_module_path = f"adventofcode.src.{get_day_id(day)}"
     solution_module = importlib.import_module(solution_module_path)
-    
+
     print(f"Benchmarking solution for year {highlight(YEAR)}, day {highlight(day)}.")
-    
+
     # Define the function to be benchmarked
     def run_solution():
         return solution_module.run(data)
-    
+
     # Run the benchmark
     result = benchmark(run_solution)
 
