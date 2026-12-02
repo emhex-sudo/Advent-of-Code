@@ -5,7 +5,7 @@ from adventofcode.constants import YEAR
 
 
 # Load input data dynamically for each day
-@pytest.mark.parametrize("day", range(1, 2))  # Parametrize for all days from 1 to 25
+@pytest.mark.parametrize("day", range(1, 3))  # Parametrize for all days from 1 to 25
 def test_benchmark_solution(benchmark, day):
     # Get the actual input data for the given day
     data = get_input(YEAR, day)

@@ -30,6 +30,7 @@ def test_5(benchmark) -> None:
     test_part_2: str = "groovyyoyo"
     assert benchmark(run, test_part_2)[1] == 55
 
+
 def test_6(benchmark) -> None:
     test_part_2: str = "roygbvroygbvroygbv"
     assert benchmark(run, test_part_2)[1] == 103
