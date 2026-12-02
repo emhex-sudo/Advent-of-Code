@@ -32,7 +32,9 @@ def part_2(data: Counter) -> int:
     Returns:
         int: Product of the 3 least common items
     """
-    least_common: list[tuple[int, int]] = nsmallest(3, reversed(data.items()), key=itemgetter(1))
+    least_common: list[tuple[int, int]] = nsmallest(
+        3, reversed(data.items()), key=itemgetter(1)
+    )
     return prod(value for value, _ in least_common)
 
 
