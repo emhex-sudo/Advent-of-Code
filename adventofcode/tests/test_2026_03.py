@@ -95,3 +95,83 @@ def test_10(benchmark) -> None:
 #####
 #####"""
     assert benchmark(run, test_data)[0] == 30
+
+
+def test_11(benchmark) -> None:
+    test_data: str = """#...#
+.....
+.....
+.....
+#...#"""
+    assert benchmark(run, test_data)[1] == 1
+
+
+def test_12(benchmark) -> None:
+    test_data: str = """.#...
+....#
+.....
+#....
+...#."""
+    assert benchmark(run, test_data)[1] == 1
+
+
+def test_13(benchmark) -> None:
+    test_data: str = """..#..
+.....
+#...#
+.....
+..#.."""
+    assert benchmark(run, test_data)[1] == 1
+
+
+def test_14(benchmark) -> None:
+    test_data: str = """....#..
+.......
+#......
+.......
+......#
+.......
+..#...."""
+    assert benchmark(run, test_data)[1] == 1
+
+
+def test_15(benchmark) -> None:
+    test_data: str = """#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#"""
+    assert benchmark(run, test_data)[1] == 6
+
+
+def test_16(benchmark) -> None:
+    test_data: str = """..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#.."""
+    assert benchmark(run, test_data)[1] == 6
+
+
+def test_17(benchmark) -> None:
+    test_data: str = """#.###
+.##.#
+##.##
+.#.#.
+.##.#"""
+    assert benchmark(run, test_data)[1] == 5
+
+
+def test_18(benchmark) -> None:
+    test_data: str = """#######
+#######
+#######
+#######
+#######
+#######
+#######"""
+    assert benchmark(run, test_data)[1] == 196
