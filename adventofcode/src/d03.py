@@ -3,105 +3,104 @@ Solution for day 3 of the 2026 Advent of Code calendar.
 Run it with the command `python -m adventofcode run_solution 3` from the project root.
 """
 
-from typing import Dict, Tuple
+from bisect import bisect_right, bisect_left
+from typing import List, Tuple
 
 from adventofcode.typesAOC import Solution
 
 
-def parse(data: str) -> Dict[int, Dict[int, str]]:
-    grid: Dict[str, tuple[int, int]] = {}
-    width = 0
-    height = 0
-    for y, line in enumerate(data.split()):
-        height = max(height, y + 1)
-        for x, cell in enumerate(line):
-            grid[f"{x} {y}"] = cell
-            width = max(width, x + 1)
-    return grid, width, height
+def parse(data: str) -> Tuple[List[str], int, int]:
+    grid = data.split()
+    return grid, len(grid[0]), len(grid)
 
 
-def find_squares(grid: Dict[str, tuple[int, int]], x: int, y: int) -> int:
-    _x = x
-    _y = y
-    nx = _x + 1
-    ny = _y + 1
-    squares = 0
-    while True:
-        key1 = f"{nx} {_y}"
-        key2 = f"{_x} {ny}"
-        key3 = f"{nx} {ny}"
+def preprocess(grid: list[str], width: int, height: int):
+    rows = [0] * height
+    columns = [0] * width
+    diagonals = [0] * (width + height - 1)
+    points = [[] for _ in range(height)]
 
-        c1 = grid.get(key1, None)
-        c2 = grid.get(key2, None)
-        c3 = grid.get(key3, None)
-        if c1 is None or c2 is None or c3 is None:
-            break
-        if c1 == "#" and c2 == "#" and c3 == "#":
-            squares += 1
-        nx += 1
-        ny += 1
-    return squares
+    for y, row in enumerate(grid):
+        for x, cell in enumerate(row):
+            if cell == "#":
+                rows[y] |= 1 << x
+                columns[x] |= 1 << y
+                diagonals[x - y + height - 1] |= 1 << y
+                points[y].append(x)
+
+    return rows, columns, diagonals, points
 
 
-def find_squares_rotated(
-    grid: Dict[str, tuple[int, int]], width: int, height: int, x: int, y: int
+def part1(rows: list[int], width: int, height: int) -> int:
+    total = 0
+
+    for y in range(height - 1):
+        a = rows[y]
+        max_d = min(width - 1, height - y - 1)
+
+        for d in range(1, max_d + 1):
+            b = rows[y + d]
+            total += (a & (a >> d) & b & (b >> d)).bit_count()
+
+    return total
+
+
+def part2(
+    rows: list[int],
+    columns: list[int],
+    diagonals: list[int],
+    points: list[list[int]],
+    width: int,
+    height: int,
 ) -> int:
-    _x = x
-    _y = y
-    nx = _x + 1
-    ny = _y - 1
-    squares = 0
-    for y1 in range(_y, height):
-        for x1 in range(_x + 1, width):
-            if x1 == _x and y1 == _y:
-                continue
-            key1 = f"{x1} {y1}"
-            cell1 = grid.get(key1, None)
-            if cell1 != "#":
-                continue
-            dx = x1 - _x
-            dy = _y - y1
-            x2 = x1 + dy
-            y2 = y1 + dx
-            key2 = f"{x2} {y2}"
-            cell2 = grid.get(key2, None)
-            if cell2 != "#":
-                continue
-            x3 = x2 - dx
-            y3 = y2 + dy
-            key3 = f"{x3} {y3}"
-            cell3 = grid.get(key3, None)
-            if cell3 != "#":
-                continue
-            squares += 1
-    return squares
+    occupied_rows = [y for y, xs in enumerate(points) if xs]
+    total = 0
 
+    for y, xs in enumerate(points):
+        if not xs:
+            continue
 
+        start = bisect_left(occupied_rows, y)
+        max_y = height - y - 1
 
-def part1(grid: Dict[str, tuple[int, int]], width: int, height: int) -> int:
-    total_squares = 0
-    for y in range(height):
-        for x in range(width):
-            cell = grid[f"{x} {y}"]
-            if cell != "#":
-                continue
-            total_squares += find_squares(grid, x, y)
+        for x in xs:
+            max_dy = x if x < max_y else max_y
+            end = bisect_right(occupied_rows, y + max_dy)
+            max_dx = width - x - 1
 
-    return total_squares
+            for i in range(start, end):
+                y1 = occupied_rows[i]
+                dy = y1 - y
 
+                limit = height - y1 - 1
+                if max_dx < limit:
+                    limit = max_dx
 
-def part2(grid: Dict[str, tuple[int, int]], width: int, height: int) -> int:
-    total_squares = 0
-    for y in range(height):
-        for x in range(width):
-            cell = grid[f"{x} {y}"]
-            if cell != "#":
-                continue
-            total_squares += find_squares_rotated(grid, width, height, x, y)
+                if limit <= 0:
+                    continue
 
-    return total_squares
+                candidates = rows[y1] >> (x + 1)
+                if not candidates:
+                    continue
+
+                candidates &= columns[x - dy] >> (y + 1)
+                if not candidates:
+                    continue
+
+                candidates &= diagonals[x - y - 2 * dy + height - 1] >> (y1 + 1)
+
+                if candidates:
+                    total += (candidates & ((1 << limit) - 1)).bit_count()
+
+    return total
 
 
 def run(data: str) -> Solution:
-    parsed_data: Tuple[Dict[str, Tuple[int, int]], int, int] = parse(data)
-    return (part1(*parsed_data), part2(*parsed_data))
+    grid, width, height = parse(data)
+
+    rows, columns, diagonals, points = preprocess(grid, width, height)
+
+    return (
+        part1(rows, width, height),
+        part2(rows, columns, diagonals, points, width, height),
+    )
