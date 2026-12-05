@@ -14,24 +14,23 @@ def parse(data: str) -> List[str]:
 def part1(data: List[str]) -> int:
     total_cost: int = 0
     for line in data:
-        for length in range(1, len(line) + 1):
-            path: List[None|str] = [None] * length
-            valid: bool = True
-            for index, char in enumerate(line):
-                instruction_index = index % length
-                if char == "?":
+        line_length = len(line)
+        encoded = line.encode().replace(b"?", b"\0")
+        for length in range(1, line_length + 1):
+            path = bytearray(encoded[:length])
+            valid = True
+            for index in range(length, line_length):
+                char = encoded[index]
+                if char == 0:
                     continue
-
-                if path[instruction_index] is None:
-                    # Store the color
+                instruction_index = index % length
+                if path[instruction_index] == 0:
                     path[instruction_index] = char
-
                 elif path[instruction_index] != char:
-                    # Candidate pattern is invalid
                     valid = False
                     break
             if valid:
-                total_cost += len(path)
+                total_cost += length
                 break
     return total_cost
 
