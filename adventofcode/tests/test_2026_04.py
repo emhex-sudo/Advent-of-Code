@@ -7,5 +7,11 @@ from adventofcode.src.d04 import run
 
 
 def test_run(benchmark) -> None:
-    # not yet implemented!
-    assert benchmark(run, test_data) == (None, None)
+    test_data: str = """rgbrgbrgbr
+?rv
+o??v???y
+??bg?v??
+??b?????
+???
+"""
+    assert benchmark(run, test_data) == (16, None)
