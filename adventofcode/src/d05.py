@@ -6,7 +6,7 @@ Run it with the command `python -m adventofcode run_solution 5` from the project
 from adventofcode.typesAOC import Solution
 
 
-def part1(data: str) -> int:
+def parse_buttons(data: str) -> list:
     buttons = []
 
     for b in data.split():
@@ -17,7 +17,7 @@ def part1(data: str) -> int:
         elif b == 'bksp':
             buttons.append((7, 0, 0))
         elif '->' in b:
-            a, c = map(int, b.split('->'))
+            a, c = b.split('->')
             buttons.append((4, a, c))
         elif b[0] == '*':
             buttons.append((2, int(b[1:]), 0))
@@ -26,6 +26,11 @@ def part1(data: str) -> int:
         else:
             buttons.append((1, int(b), 0))
 
+    return buttons
+
+
+def part1(data: str) -> int:
+    buttons = parse_buttons(data)
     states = {0}
 
     for _ in range(3):
@@ -42,11 +47,11 @@ def part1(data: str) -> int:
                 elif op == 3:
                     new.add(n // a)
                 elif op == 4:
-                    new.add(int(s.replace(str(a), str(b))))
+                    new.add(int(s.replace(a, b)))
                 elif op == 6:
                     new.add(int(oct(n)[2:]))
                 else:
-                    new.add(int(s[:-1] or '0'))
+                    new.add(n // 10)
 
         states = new
 
@@ -54,28 +59,10 @@ def part1(data: str) -> int:
 
 
 def part2(data: str) -> int:
-    buttons = []
-
-    for b in data.split():
-        b = b[1:-1]
-
-        if b == 'oct':
-            buttons.append((6, 0, 0))
-        elif b == 'bksp':
-            buttons.append((7, 0, 0))
-        elif '->' in b:
-            a, c = map(int, b.split('->'))
-            buttons.append((4, a, c))
-        elif b[0] == '*':
-            buttons.append((2, int(b[1:]), 0))
-        elif b[0] == '/':
-            buttons.append((3, int(b[1:]), 0))
-        else:
-            buttons.append((1, int(b), 0))
+    buttons = parse_buttons(data)
 
     seen = bytearray(10000)
     seen[0] = 1
-
     stack = [0]
     total = 0
 
@@ -91,7 +78,7 @@ def part2(data: str) -> int:
             elif op == 3:
                 v = n // a
             elif op == 4:
-                v = int(s.replace(str(a), str(b)))
+                v = int(s.replace(a, b))
             elif op == 6:
                 v = int(oct(n)[2:])
             else:
