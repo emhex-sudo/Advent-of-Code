@@ -15,4 +15,4 @@ def test_run(benchmark) -> None:
 3-1
 8-3
 """
-    assert benchmark(run, test_data) == (6, None)
+    assert benchmark(run, test_data, True) == (6, (12,22))
